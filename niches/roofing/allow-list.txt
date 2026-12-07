@@ -1,0 +1,61 @@
+# Homeowner roofing searches that must never be blocked on generic, storm or emergency campaigns.
+# negatives_validate.py (gate G3) fails if any proposed negative blocks one of these. Add the client's
+# own cities in work/<client>/allow-list.txt, for example "roofers <city>" and "roof replacement <city>".
+roof replacement
+roof replacement near me
+roof replacement cost
+how much does a new roof cost
+new roof cost
+new roof estimate
+roof replacement estimate
+roof replacement calculator
+roofing company
+roofing company near me
+roofing companies near me
+roofing contractor
+roofing contractors near me
+roofer near me
+roofers near me
+best roofers near me
+local roofers
+residential roofing contractor
+reroof
+roof repair
+roof repair near me
+roof repair cost
+roof leak repair
+roof leak repair near me
+emergency roof repair
+emergency roof tarp
+roof tarp service
+roof leaking
+roof leaking during rain
+missing shingles repair
+replace missing shingles
+shingle roof replacement
+asphalt shingle roof cost
+roof flashing repair
+chimney flashing repair
+storm damage roof repair
+hail damage roof
+hail damage roof repair
+hail damage roof inspection
+wind damage roof repair
+tree fell on roof repair
+roof inspection
+free roof inspection
+roof inspection near me
+roof insurance claim
+roof insurance claim help
+does insurance cover roof replacement
+roof damage insurance claim
+roof adjuster inspection
+metal roof installation
+metal roof cost
+metal roofing contractors near me
+standing seam metal roof installers
+roof financing
+financing for new roof
+gutter replacement with new roof
+roof ventilation repair
+skylight leak repair

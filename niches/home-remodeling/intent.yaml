@@ -1,0 +1,7 @@
+# Patterns that identify a real home remodeling customer. negatives_validate.py gate G4 refuses any proposed negative
+# that blocks a real search term matching customer_intent (unless the list is marked exempt_from_intent_gate,
+# the term matches not_customer, or it is an accepted exception with a written reason).
+# Trim the service lines the client does not sell, so their searches show up in search term review as junk.
+customer_intent: '\b(remodel\w*|renovat\w*|kitchens?|bath\w*|showers?|tubs?|cabinets?|countertops?|backsplash|vanity|addition|additions|adus?|accessory dwelling|in-?law suite|basements?|garage conversion|contractors?|design[- ]build|builders?|home improvement|whole (house|home)|gut|open concept|wall removal|load bearing|aging in place|walk-in|siding|windows?|doors?|decks?|patio|porch|sunroom|flooring|tile|restoration|water damage|fire damage|flood damage|water removal|foundation repair)\b'
+not_customer: '\b(jobs?|careers?|hiring|salary|apprentice\w*|training|certification|course|class|license exam|ideas|inspiration|pictures|photos|images|pinterest|hgtv|how to|diy|do it yourself|youtube|tutorial|for sale|wholesale|supply|supplies|clearance|kit|kits|loans?|grants?|heloc|203k|mortgage|software|crm|leads|marketing|insurance for contractors|bath and body|bath towels?|bath mat|bathrobe|minecraft|sims)\b'
+stopwords: a an the to for my of in on is i me do how can near you your with without and remodel remodeling remodeler remodelers renovation renovations contractor contractors company companies best top local cost

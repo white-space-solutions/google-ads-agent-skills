@@ -1,0 +1,87 @@
+# Starter negative keyword structure for home remodeling contractors (kitchen, bath, whole home, additions,
+# basements, exterior). negatives_init.py copies this into work/<client>/negatives/proposed.yaml and fills {prefix},
+# client competitors and out-of-area places. Every term is PHRASE match: a phrase negative blocks the words
+# together, in order, and never expands to plurals or misspellings.
+#
+# attach_to uses campaign roles from the client yaml:
+#   generic      service-line campaigns: Kitchen, Bath, Whole Home, Additions, Basement, Exterior
+#   restoration  water and fire damage restoration campaigns (optional)
+#   competitors  campaigns that bid on other remodelers' names on purpose
+#   brand        campaigns that bid on the client's own name
+#
+# Read docs/playbook/04-negative-keywords.md and the pack README ("Words that look like junk") before editing.
+# Never add bare: cost, price, free, estimate, financing, contractor, small, cheap, reviews, best, design.
+lists:
+  - name: "{prefix} | Master Negatives"
+    match: PHRASE
+    attach_to: [generic, restoration, competitors, brand]
+    # "Commercial work" blocks office and retail build-outs, which gate G4 recognises as remodeling searches.
+    # Keep it if the client is residential only. If the client does commercial work, DELETE this group.
+    exempt_groups_from_intent_gate: [Commercial work]
+    groups:
+      Jobs and education: [jobs, careers, hiring, now hiring, salary, hourly pay, resume, internship, apprenticeship,
+        contractor license exam, contractor license test, contractor license requirements, how to become a contractor,
+        construction management degree, interior design degree, interior design school, osha]
+      Ideas and inspiration: [ideas, inspiration, pictures, photos, images, pinterest, before and after pictures, trends,
+        color schemes, paint colors, decorating, decor, hgtv, property brothers, love it or list it]
+      DIY and how-to: [how to remodel, how to tile, how to install, how to build, how to finish a basement, how to frame,
+        how to remove a wall, diy, do it yourself, youtube, tutorial, step by step]
+      Products and shopping: [cabinets for sale, cabinet doors only, rta cabinets, ready to assemble, kitchen cabinets wholesale,
+        countertops for sale, vanity for sale, vanities for sale, faucets, shower kit, tub surround kit, prefab, clearance,
+        outlet store, sample, samples, catalog, wholesale, supplier, supply store, lumber, drywall sheets, tile store]
+      Loans, grants and free help: [home improvement loan, home improvement loans, renovation loan, fha 203k, 203k loan,
+        heloc, home equity loan, home equity line, personal loan, grant, grants, free home repairs, government assistance,
+        habitat for humanity, weatherization assistance]
+      Not a house: [rv remodel, camper remodel, trailer remodel, van build, boat, car interior, dollhouse, sims, minecraft,
+        bath and body, bath towels, bath mat, bathrobe, bath bombs]
+      Software and B2B: [remodeling software, contractor software, contractor crm, estimating software, design software,
+        3d kitchen planner, kitchen design app, contractor leads, remodeling leads, contractor marketing, remodeler marketing,
+        contractor insurance, contractor bond, start a remodeling business]
+      Renters: [apartment, renters, renter friendly, rental friendly]
+      Commercial work: [commercial remodeling, commercial renovation, commercial contractor, office renovation, office remodel,
+        restaurant remodel, retail build out, tenant improvement, tenant build out, warehouse]
+
+  - name: "{prefix} | Locations - Out of Area"
+    match: PHRASE
+    attach_to: [generic, restoration, competitors, brand]
+    fill_from: out_of_area          # adds service_area.exclude_terms; drops anything in service_area.include_terms
+    exempt_from_intent_gate: true   # blocks "remodelers <other city>" on purpose
+    groups:
+      States: [alabama, alaska, arizona, arkansas, california, colorado, connecticut, delaware, florida, georgia, hawaii, idaho, illinois,
+        indiana, iowa, kansas, kentucky, louisiana, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri, montana,
+        nebraska, nevada, new hampshire, new jersey, new mexico, new york, north carolina, north dakota, ohio, oklahoma, oregon,
+        pennsylvania, rhode island, south carolina, south dakota, tennessee, texas, utah, vermont, virginia, washington state, wisconsin, wyoming]
+      Major metros: [houston, dallas, austin, san antonio, phoenix, tucson, las vegas, reno, seattle, portland, denver, atlanta, miami,
+        tampa, orlando, jacksonville, charlotte, chicago, detroit, philadelphia, baltimore, birmingham, memphis, nashville, boise,
+        salt lake city, albuquerque, st louis, indianapolis, columbus, cleveland, los angeles, san diego, sacramento, san francisco,
+        san jose, long island, buffalo, rochester, pittsburgh, boston, minneapolis, kansas city, oklahoma city, raleigh]
+
+  - name: "{prefix} | Brands - Aggregators & Retail"
+    match: PHRASE
+    attach_to: [generic, restoration, competitors, brand]
+    # Deliberate block: people searching a marketplace or a big-box store want that marketplace's process.
+    # "home depot bathroom remodel" is a real remodeling search, so gate G4 would flag it; the list is exempt.
+    # Gate G1 still runs: if one of these converted in the account, the validator shows it. Decide with the data.
+    exempt_from_intent_gate: true
+    groups:
+      Lead marketplaces: [angi, angies list, angie's list, homeadvisor, home advisor, thumbtack, porch com, networx, bark com,
+        houzz, nextdoor, yelp]
+      Big-box retail: [home depot, lowes, lowe's, menards, ikea, costco, floor and decor]
+
+  - name: "{prefix} | Brands - Remodeling Competitors"
+    match: PHRASE
+    attach_to: [generic, restoration, brand]   # NOT competitors: that campaign bids on these names
+    fill_from: competitors                     # adds the client's competitors list
+    exempt_from_intent_gate: true              # routes competitor searches to the competitor campaign on purpose
+    groups:
+      # Filled from `competitors` in the client yaml. Add local remodelers and national franchises people search by name.
+      Placeholder: [example remodeling competitor]
+
+  - name: "{prefix} | Research & Complaints"
+    match: PHRASE
+    attach_to: [generic, restoration]   # competitor complaints belong to the competitor campaign, own to brand
+    groups:
+      # Not blocked on purpose: "reviews" and "best". "best remodeling contractors near me" is someone choosing a contractor.
+      Complaints and disputes: [complaints, complaint, scam, scams, ripoff, rip off, lawsuit, sued, attorney, lawyer,
+        better business bureau, reddit, consumer reports, mechanics lien, contractor abandoned job, contractor fraud]
+      Company lookup: [who owns, owner name, net worth, ceo, founder, glassdoor, indeed, headquarters, corporate office, office address]
