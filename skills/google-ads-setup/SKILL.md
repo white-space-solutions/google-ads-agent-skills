@@ -15,7 +15,7 @@ This skill runs the scripts in the [google-ads-agent-skills](https://github.com/
 
 - Does the person (or their agency) already have a Google Ads developer token and an OAuth client? If yes, skip to step 4.
 - The ad account's customer ID (123-456-7890 format) and, if they use one, the manager (MCC) ID.
-- The business niche (for example `real-estate-investors`), brand name(s), main competitors, cities served and not served.
+- The business niche (`real-estate-investors`, `roofing` or `home-remodeling`), brand name(s), main competitors, cities served and not served.
 
 ## Steps
 

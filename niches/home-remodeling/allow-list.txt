@@ -1,0 +1,59 @@
+# Homeowner remodeling searches that must never be blocked on service-line campaigns.
+# negatives_validate.py (gate G3) fails if any proposed negative blocks one of these. Add the client's
+# own cities in work/<client>/allow-list.txt, for example "kitchen remodel <city>" and "contractors <city>".
+# Delete the lines for service lines the client does not sell.
+kitchen remodel
+kitchen remodeling near me
+kitchen remodel cost
+kitchen renovation contractors
+kitchen remodeling company
+kitchen cabinet installation
+countertop installation
+kitchen remodel financing
+bathroom remodel
+bathroom remodeling near me
+bathroom remodel cost
+bathroom renovation contractors
+walk-in shower installation
+tub to shower conversion
+shower remodel
+master bathroom renovation
+aging in place bathroom remodel
+accessible bathroom remodel
+home remodeling contractors
+home renovation near me
+remodeling company near me
+general contractor near me
+licensed general contractor
+whole house remodel
+whole home renovation cost
+home addition contractors
+room addition cost
+second story addition
+adu builders
+accessory dwelling unit contractor
+garage conversion contractor
+basement finishing
+finish basement cost
+basement remodel near me
+basement renovation contractors
+open concept wall removal
+load bearing wall removal contractor
+design build remodeling
+design build firm near me
+home improvement contractors
+kitchen and bath remodeling
+best remodeling contractors near me
+remodeling contractor reviews
+remodeling contractor free estimate
+siding replacement
+siding contractors near me
+window replacement
+replacement windows cost
+deck builders near me
+sunroom addition
+flooring installation
+tile installation contractor
+water damage restoration
+fire damage restoration
+foundation repair

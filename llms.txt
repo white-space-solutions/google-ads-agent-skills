@@ -1,6 +1,6 @@
 # Google Ads Agent Skills
 
-> Open-source skills, scripts and a playbook that let AI agents (Claude Code, Claude Cowork, Codex, Grok bots and others) audit and manage Google Ads accounts for lead generation businesses, with every change dry-run first and approved by a person. Includes a niche pack for real estate investors (home buyers and wholesalers). By White Space Solutions. MIT license.
+> Open-source skills, scripts and a playbook that let AI agents (Claude Code, Claude Cowork, Codex, Grok bots and others) audit and manage Google Ads accounts for lead generation businesses, with every change dry-run first and approved by a person. Includes niche packs for real estate investors (home buyers and wholesalers), roofing contractors and home remodelers. By White Space Solutions. MIT license.
 
 Start with AGENTS.md. Every script takes --client clients/<slug>.yaml. Credentials live in .env (docs/setup.md).
 
@@ -42,6 +42,15 @@ Start with AGENTS.md. Every script takes --client clients/<slug>.yaml. Credentia
 - [niches/real-estate-investors/campaign-template.yaml](niches/real-estate-investors/campaign-template.yaml): ready-to-edit spec for a Sell House Fast Search campaign
 - [niches/real-estate-investors/conversion-setup.md](niches/real-estate-investors/conversion-setup.md): lead stages, stage values, CRM offline conversion uploads, call tracking
 - [niches/real-estate-investors/landing-pages.md](niches/real-estate-investors/landing-pages.md): seller landing pages by theme
+
+## Niche pack: roofing contractors
+- [niches/roofing/README.md](niches/roofing/README.md): homeowner search intent, campaign roles, storm and Local Services Ads notes
+- [niches/roofing/storm-plan.md](niches/roofing/storm-plan.md): the days after a hail or wind event
+- [niches/roofing/ad-copy.md](niches/roofing/ad-copy.md): roofing ad angles, insurance and deductible compliance
+
+## Niche pack: home remodelers
+- [niches/home-remodeling/README.md](niches/home-remodeling/README.md): service lines, homeowner search intent, campaign roles
+- [niches/home-remodeling/ad-copy.md](niches/home-remodeling/ad-copy.md): remodeling ad angles, licensing and financing compliance
 
 ## Case studies
 - [docs/case-studies/negative-keyword-rebuild.md](docs/case-studies/negative-keyword-rebuild.md)

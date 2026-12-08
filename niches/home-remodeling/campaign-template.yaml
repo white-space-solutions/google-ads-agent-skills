@@ -1,0 +1,117 @@
+# Campaign spec for scripts/campaign_build.py: a launch-ready "Kitchen Remodeling" Search campaign
+# for a home remodeling contractor. Copy to work/<slug>/build/kitchen-remodeling.yaml and replace:
+#   - Springfield / the URLs / the geo IDs with your service area and your real pages
+#   - every claim (free design consult, licensed and insured, fixed-price proposals, financing) with what
+#     you can prove (ad-copy.md, Proof rules and Compliance)
+#   - the negative list names with the lists negatives_apply.py created ({prefix} = list_prefix)
+# For another service line (Bath, Basement, Additions), copy this file and swap the keywords, copy and pages.
+# Then: dry run, show the output to a human, execute, review in the UI, --enable.
+# Find geo target IDs: Google Ads API geo_target_constant, or the "Geo targets" CSV on developers.google.com.
+
+campaign:
+  name: "Kitchen Remodeling - Springfield"
+  daily_budget: 150                 # account currency per day; 10-15 clicks a day minimum (launch-plan.md)
+  bidding: maximize_conversions     # maximize_conversions | manual_cpc | maximize_clicks
+  # target_cpa: 300                 # only after ~30 conversions in 30 days on the goal you bid toward
+  # max_cpc: 15                     # cap for maximize_clicks
+  locations: [1016367]              # geo target constant IDs: the counties or zip codes your crews serve
+  excluded_locations: []            # places inside the area you do not serve
+  location_option: presence         # people IN the area, not "interested in" it
+  languages: [1000]                 # 1000 = English
+  search_partners: false
+  ad_schedule:                      # hours someone answers the phone; remove to run 24/7
+    - {days: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY], start_hour: 8, end_hour: 19}
+    - {days: [SATURDAY], start_hour: 9, end_hour: 15}
+  negative_lists:                   # must already exist (negative-keyword-audit skill)
+    - "ACME | Master Negatives"
+    - "ACME | Locations - Out of Area"
+    - "ACME | Brands - Aggregators & Retail"
+    - "ACME | Brands - Remodeling Competitors"
+    - "ACME | Research & Complaints"
+  negative_keywords: []             # campaign-only extras, e.g. {term: "bathroom", match: PHRASE} to keep bath searches in the Bath campaign
+  # final_url_suffix: "utm_source=google&utm_medium=cpc&utm_campaign={campaignid}"
+
+assets:
+  sitelinks:
+    - {title: "Design Consult", description_1: "Meet a designer at home", description_2: "Plan scope and budget", final_url: "https://example.com/design-consult"}
+    - {title: "Our Kitchens", description_1: "Photos of finished kitchens", description_2: "Real local projects", final_url: "https://example.com/kitchen-projects"}
+    - {title: "Kitchen Costs", description_1: "Price ranges by scope", description_2: "Plan a realistic budget", final_url: "https://example.com/kitchen-remodel-cost"}
+    - {title: "How It Works", description_1: "Design, proposal, build", description_2: "One team start to finish", final_url: "https://example.com/process"}
+    - {title: "Financing", description_1: "Monthly payment options", description_2: "Subject to credit approval", final_url: "https://example.com/financing"}
+    - {title: "Reviews", description_1: "Read what homeowners say", description_2: "Real local projects", final_url: "https://example.com/reviews"}
+  callouts: ["Free Design Consult", "Licensed & Insured", "Written Proposals", "Financing Available", "In-House Design", "Local Crews", "Permits Handled", "Clean Job Sites"]
+  structured_snippets:
+    - {header: "Services", values: ["Kitchens", "Bathrooms", "Basements", "Additions", "Whole Home", "Cabinets"]}
+  # call: {phone_number: "+1 555 555 0100", country_code: US}   # only if a human answers during ad hours
+
+ad_groups:
+  - name: "Kitchen Remodel"
+    final_url: "https://example.com/kitchen-remodeling"
+    default_match: PHRASE           # plain keywords = phrase; [x] = exact; "x" = phrase
+    keywords:
+      - kitchen remodel
+      - "[kitchen remodel]"
+      - kitchen remodeling
+      - "[kitchen remodeling]"
+      - kitchen renovation
+      - kitchen remodel springfield
+      - kitchen remodeling contractors
+      - "[kitchen remodeling near me]"
+      - kitchen remodeling company
+    ads:
+      - path1: "Kitchens"
+        path2: "Springfield"
+        headlines:
+          - {text: "Kitchen Remodeling Springfield", pin: 1}
+          - {text: "Springfield Kitchen Remodelers", pin: 1}
+          - {text: "Remodel Your Kitchen", pin: 1}
+          - {text: "Free In-Home Design Consult"}
+          - {text: "Design And Build, One Team"}
+          - {text: "Fixed-Price Written Proposals"}
+          - {text: "Licensed & Insured Contractor"}
+          - {text: "Financing Available"}
+          - {text: "See Real Local Kitchens"}
+          - {text: "Custom Cabinets And Counters"}
+          - {text: "Permits Handled For You"}
+          - {text: "Book Your Design Consult"}
+          - {text: "Plan Your Kitchen Budget"}
+          - {text: "Open Up Your Floor Plan"}
+          - {text: "Local Crews, Clean Job Sites"}
+        descriptions:
+          - "Free in-home design consult. Plan the layout, finishes and budget."
+          - "One team from design to final walkthrough, with permits handled."
+          - "Licensed, insured local crews. Clear written proposals, no guesses."
+          - "Browse real local kitchens, then book a consult online in 2 minutes."
+
+  - name: "Kitchen Remodel Cost"
+    final_url: "https://example.com/kitchen-remodel-cost"
+    keywords:
+      - kitchen remodel cost
+      - "[kitchen remodel cost]"
+      - kitchen renovation cost
+      - cost to remodel kitchen
+      - how much is a kitchen remodel
+    ads:
+      - path1: "Kitchen-Cost"
+        path2: "Springfield"
+        headlines:
+          - {text: "Kitchen Remodel Cost", pin: 1}
+          - {text: "What A Kitchen Remodel Costs", pin: 1}
+          - {text: "Kitchen Remodel Price Ranges", pin: 1}
+          - {text: "Real Springfield Price Ranges"}
+          - {text: "Free In-Home Design Consult"}
+          - {text: "Fixed-Price Written Proposals"}
+          - {text: "Plan Your Kitchen Budget"}
+          - {text: "Financing Available"}
+          - {text: "Design And Build, One Team"}
+          - {text: "Licensed & Insured Contractor"}
+          - {text: "Know The Cost Before You Start"}
+          - {text: "Budget Options By Scope"}
+          - {text: "Book Your Design Consult"}
+          - {text: "See Real Local Kitchens"}
+          - {text: "Local Crews, Clean Job Sites"}
+        descriptions:
+          - "See typical price ranges by scope, from refresh to full remodel."
+          - "Get a fixed-price written proposal after a free design consult."
+          - "Financing available, subject to credit approval. Ask at the consult."
+          - "Licensed, insured local crews. Book a free design consult today."

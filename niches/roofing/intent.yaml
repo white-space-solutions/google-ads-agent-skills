@@ -1,0 +1,6 @@
+# Patterns that identify a real roofing customer. negatives_validate.py gate G4 refuses any proposed negative
+# that blocks a real search term matching customer_intent (unless the list is marked exempt_from_intent_gate,
+# the term matches not_customer, or it is an accepted exception with a written reason).
+customer_intent: '\b(roof\w*|re-?roof\w*|shingles?|hail|storm damage|wind damage|leak\w*|tarp\w*|flashing|gutters?|soffit|fascia|skylights?|insurance claim|adjuster|metal roof\w*|standing seam|tpo|epdm|flat roof\w*)\b'
+not_customer: '\b(jobs?|careers?|hiring|salary|apprentice\w*|training|certification|course|class|how to (install|replace|fix|repair|shingle|patch|tarp)|diy|youtube|for sale|bundles?|wholesale|supply|supplies|supplier|distributor|software|crm|leads for roofers|marketing for roofers|car roof|roof racks?|roof top tent|rooftop tent|rooftop bar|rooftop restaurant|dog house|shed roof kit|gazebo)\b'
+stopwords: a an the to for my of in on is i me do how can near you your with without roof roofing roofer roofers company companies contractor contractors repair replacement best top local

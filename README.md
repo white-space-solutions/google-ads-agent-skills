@@ -2,7 +2,7 @@
 
 **Open-source Google Ads skills for AI agents.** Point Claude Code, Claude Cowork, Codex, a Grok bot or any agent that can run Python at a Google Ads account, and it can audit the account, check conversion tracking, rebuild negative keywords without blocking real customers, run the weekly search term review, research keywords, write ads, build complete Search campaigns and check landing pages. Every change is a dry run first and needs a person's approval.
 
-Built by [White Space Solutions](https://whitespacesolutions.ai) from audits and rebuilds of real lead generation accounts in 2026. Ships with a niche pack for **real estate investors: home buyers and wholesalers** who buy direct from sellers.
+Built by [White Space Solutions](https://whitespacesolutions.ai) from audits and rebuilds of real lead generation accounts in 2026. Ships with niche packs for **real estate investors** (home buyers and wholesalers), **roofing contractors** and **home remodelers**.
 
 ## What's inside
 
@@ -24,6 +24,8 @@ Plus:
 
 - **[The playbook](docs/playbook/README.md)**: account structure, conversion tracking, keywords, negative keywords, ads, landing pages, Performance Max, weekly rhythm, safe changes.
 - **[Niche pack: real estate investors](niches/real-estate-investors/README.md)**: a launch plan for new accounts, a ready-to-edit campaign spec, conversion setup (lead stages, values, CRM uploads, calls), seller landing pages, starter negative lists (about 370 phrase terms), a seller allow-list, keyword themes, ad copy angles and 2026 benchmarks.
+- **[Niche pack: roofing contractors](niches/roofing/README.md)**: residential roofing. Storm and insurance demand, a storm plan, Local Services Ads, deductible and insurance compliance for ad copy, starter negative lists, a homeowner allow-list, conversion stages for inspections and signed jobs, and a Roof Replacement campaign spec.
+- **[Niche pack: home remodelers](niches/home-remodeling/README.md)**: kitchen, bath, whole home, additions, basement and exterior. One campaign per service line, values per service line, licensing and financing compliance, starter negative lists, a homeowner allow-list and a Kitchen Remodeling campaign spec.
 - **[Case studies](docs/case-studies/)**: a negative keyword rebuild that let sellers back in, and how conversion value drift slowed Performance Max.
 - **[Scripts](scripts/)**: read-only GAQL pulls, a deterministic audit, gate validation, gated apply with backup and restore, and a campaign builder.
 
@@ -74,7 +76,7 @@ Terms that stop "we buy houses" ads from showing to home shoppers, renters, agen
 Yes, through the Google Ads API. These skills let Claude (or another agent) pull account data, find problems, and stage changes. A person approves every write.
 
 **Does this work for businesses that are not real estate investors?**
-The core skills, scripts and playbook are niche-agnostic. The niche pack adds industry lists and benchmarks. Copy `niches/real-estate-investors/` as a starting point for another niche.
+The core skills, scripts and playbook are niche-agnostic. The niche pack adds industry lists and benchmarks. Copy the pack closest to your niche as a starting point for another one.
 
 **Does it change my account without asking?**
 No. Read-only by default; writes need `--execute` plus `APPLY_ENABLED=1` after a person approves the dry run.

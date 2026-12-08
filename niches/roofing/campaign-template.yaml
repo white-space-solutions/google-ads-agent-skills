@@ -1,0 +1,117 @@
+# Campaign spec for scripts/campaign_build.py: a launch-ready "Roof Replacement" Search campaign
+# for a residential roofing contractor. Copy to work/<slug>/build/roof-replacement.yaml and replace:
+#   - Springfield / the URLs / the geo IDs with your service area and your real pages
+#   - every claim (free inspection, licensed and insured, warranty, financing) with what you can prove (ad-copy.md, Proof rules)
+#   - the negative list names with the lists negatives_apply.py created ({prefix} = list_prefix)
+# Never add deductible offers or "free roof" language (ad-copy.md, Compliance: insurance and storms).
+# Then: dry run, show the output to a human, execute, review in the UI, --enable.
+# Find geo target IDs: Google Ads API geo_target_constant, or the "Geo targets" CSV on developers.google.com.
+
+campaign:
+  name: "Roof Replacement - Springfield"
+  daily_budget: 200                 # account currency per day; 10-15 clicks a day minimum (launch-plan.md)
+  bidding: maximize_conversions     # maximize_conversions | manual_cpc | maximize_clicks
+  # target_cpa: 150                 # only after ~30 conversions in 30 days on the goal you bid toward
+  # max_cpc: 25                     # cap for maximize_clicks
+  locations: [1016367]              # geo target constant IDs: the counties or zip codes your crews work
+  excluded_locations: []            # places inside the area you do not serve
+  location_option: presence         # people IN the area, not "interested in" it
+  languages: [1000]                 # 1000 = English
+  search_partners: false
+  ad_schedule:                      # hours someone answers the phone; remove to run 24/7
+    - {days: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY], start_hour: 7, end_hour: 19}
+    - {days: [SATURDAY], start_hour: 8, end_hour: 16}
+  negative_lists:                   # must already exist (negative-keyword-audit skill)
+    - "ACME | Master Negatives"
+    - "ACME | Locations - Out of Area"
+    - "ACME | Brands - Aggregators & Retail"
+    - "ACME | Brands - Roofing Competitors"
+    - "ACME | Research & Complaints"
+  negative_keywords: []             # campaign-only extras, e.g. {term: "gutter cleaning", match: PHRASE}
+  # final_url_suffix: "utm_source=google&utm_medium=cpc&utm_campaign={campaignid}"
+
+assets:
+  sitelinks:
+    - {title: "Free Inspection", description_1: "Book a time that suits you", description_2: "Written estimate after", final_url: "https://example.com/free-inspection"}
+    - {title: "New Roofs", description_1: "Shingle and metal roofs", description_2: "Full tear-off and install", final_url: "https://example.com/roof-replacement"}
+    - {title: "Roof Repair", description_1: "Leaks, shingles, flashing", description_2: "Fixed price before work", final_url: "https://example.com/roof-repair"}
+    - {title: "Storm Damage", description_1: "Hail and wind inspections", description_2: "We document the damage", final_url: "https://example.com/storm-damage"}
+    - {title: "Financing", description_1: "Monthly payment options", description_2: "Subject to credit approval", final_url: "https://example.com/financing"}
+    - {title: "Reviews", description_1: "Read what homeowners say", description_2: "Real local jobs", final_url: "https://example.com/reviews"}
+  callouts: ["Free Inspections", "Licensed & Insured", "Written Estimates", "Financing Available", "Local Crews", "Workmanship Warranty", "Clean Job Sites", "Shingle & Metal Roofs"]
+  structured_snippets:
+    - {header: "Services", values: ["Roof Replacement", "Roof Repair", "Storm Damage", "Leak Repair", "Inspections", "Gutters"]}
+  # call: {phone_number: "+1 555 555 0100", country_code: US}   # only if a human answers during ad hours
+
+ad_groups:
+  - name: "Roof Replacement"
+    final_url: "https://example.com/roof-replacement"
+    default_match: PHRASE           # plain keywords = phrase; [x] = exact; "x" = phrase
+    keywords:
+      - roof replacement
+      - "[roof replacement]"
+      - new roof
+      - "[new roof]"
+      - roof replacement springfield
+      - roof replacement cost
+      - roofing company
+      - "[roofing company near me]"
+      - roofers near me
+    ads:
+      - path1: "New-Roof"
+        path2: "Springfield"
+        headlines:
+          - {text: "Roof Replacement Springfield", pin: 1}
+          - {text: "Springfield Roofing Company", pin: 1}
+          - {text: "New Roof? Get A Free Estimate", pin: 1}
+          - {text: "Free Roof Inspection"}
+          - {text: "Written Estimates, No Surprise"}
+          - {text: "Licensed & Insured Roofers"}
+          - {text: "Financing Available"}
+          - {text: "Shingle And Metal Roofs"}
+          - {text: "Local Crews, Clean Job Sites"}
+          - {text: "Workmanship Warranty"}
+          - {text: "Book Your Free Inspection"}
+          - {text: "Get Your Free Estimate Today"}
+          - {text: "Roof Replaced In Days"}
+          - {text: "Old Roof? Time For A New One"}
+          - {text: "Talk To A Local Roofer"}
+        descriptions:
+          - "Free roof inspection and a written estimate. No pressure to sign."
+          - "Licensed, insured local crews. Full tear-off, install and cleanup."
+          - "Shingle and metal roofs, workmanship warranty and financing options."
+          - "Book online in 2 minutes or call now for your free roof inspection."
+
+  - name: "Roof Repair"
+    final_url: "https://example.com/roof-repair"
+    keywords:
+      - roof repair
+      - "[roof repair]"
+      - roof repair near me
+      - roof leak repair
+      - missing shingles repair
+      - roof flashing repair
+    ads:
+      - path1: "Roof-Repair"
+        path2: "Springfield"
+        headlines:
+          - {text: "Roof Repair Springfield", pin: 1}
+          - {text: "Roof Leak Repair", pin: 1}
+          - {text: "Fast Local Roof Repair", pin: 1}
+          - {text: "Free Roof Inspection"}
+          - {text: "Fixed Price Before Work Starts"}
+          - {text: "Licensed & Insured Roofers"}
+          - {text: "Leaks, Shingles And Flashing"}
+          - {text: "Same-Week Inspections"}
+          - {text: "Stop The Leak Before It Grows"}
+          - {text: "Local Crews, Clean Job Sites"}
+          - {text: "Workmanship Warranty"}
+          - {text: "Book Your Free Inspection"}
+          - {text: "Call A Local Roofer Today"}
+          - {text: "Missing Shingles? Book A Fix"}
+          - {text: "Repair Or Replace? Get Advice"}
+        descriptions:
+          - "Roof leaking or shingles missing? Book a free roof inspection today."
+          - "Find the real cause of the leak and get a fixed price before work."
+          - "Licensed, insured crews for leaks, flashing, vents and storm damage."
+          - "Straight advice on repair or replace. Call now or book in 2 minutes."
